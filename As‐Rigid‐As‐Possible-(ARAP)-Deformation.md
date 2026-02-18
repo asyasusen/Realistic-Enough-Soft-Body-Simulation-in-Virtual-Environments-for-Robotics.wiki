@@ -1,16 +1,5 @@
 <!DOCTYPE html>
 <html>
-<head>
-<style>
-    body { font-family: "Google Sans Text", sans-serif; line-height: 1.5; color: #333; max-width: 800px; margin: 20px auto; }
-    h4 { font-family: "Google Sans", sans-serif; margin-top: 24px; margin-bottom: 12px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; vertical-align: top; }
-    th { background-color: #f8f9fa; font-weight: bold; }
-    ul { padding-inline-start: 20px; }
-    li { margin-bottom: 8px; }
-</style>
-</head>
 <body>
 
 <p><b>ARAP</b> is a geometric optimization method. It treats the soft body as a mesh where each local neighborhood (cell) tries to stay "rigid" while the global shape is deformed by external handles (like a robot arm).</p>
