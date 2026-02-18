@@ -6,7 +6,7 @@
 <h2>Soft Body Simulation Master Guide</h2>
 <p>This guide compares 11 different techniques for simulating deformable objects in Unity, ranging from high-fidelity engineering models to hyper-optimized visual approximations.</p>
 
-<h3><b>1. Comparison Matrix: <a href="https://github.com/asyasusen/Realistic-Enough-Soft-Body-Simulation-in-Virtual-Environments-for-Robotics/wiki/Common-Soft-Body-Simulation-Techniques-in-Unity">Techniques at a Glance</a></b></h3>
+<h3><b>1. Comparison Matrix: Techniques at a Glance</b></h3>
 
 <table>
     <thead>
