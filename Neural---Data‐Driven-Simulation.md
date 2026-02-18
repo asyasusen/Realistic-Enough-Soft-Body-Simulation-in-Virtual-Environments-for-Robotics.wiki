@@ -1,11 +1,36 @@
+<!DOCTYPE html>
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p data-path-to-node="17" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">A modern research frontier, <b data-path-to-node="17" data-index-in-node="28" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Neural Simulators</b> use machine learning—specifically Graph Neural Networks (GNNs)—to learn the dynamics of soft bodies directly from real-world data or high-fidelity simulations.</p><h4 data-path-to-node="18" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="18" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">1. Technical Implementation Details</b></h4><ul data-path-to-node="19" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="19,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="19,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Graph Representation:</b> The soft body is treated as a graph where vertices are nodes and physical connections are edges.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="19,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="19,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Learned Dynamics:</b> A neural network predicts the next state <span class="math-inline" data-math="(P_{t+1}, V_{t+1})" data-index-in-node="59" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">$(P_{t+1}, V_{t+1})$</span> based on current state <span class="math-inline" data-math="(P_t, V_t)" data-index-in-node="101" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">$(P_t, V_t)$</span> and robot action <span class="math-inline" data-math="(A_t)" data-index-in-node="129" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">$(A_t)$</span>.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="19,2,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="19,2,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Sim-to-Real Transfer:</b> These models are often used to correct "coarse" simulations by learning a residual force that accounts for real-world friction and nonlinearities.</p></li></ul><h4 data-path-to-node="20" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="20" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">2. Advantages and Disadvantages</b></h4>
-Advantages | Disadvantages
--- | --
-Adaptive Realism: Can learn complex, "un-programmable" behaviors like material hysteresis or fabric friction. | Black Box Nature: It is difficult to mathematically prove the stability or safety of a neural simulator.
-GPU Optimization: Once trained, the inference is extremely fast and can be run entirely in a Unity C# wrapper via Sentis/ONNX. | Data Hunger: Requires massive datasets of either real-world observations or high-end simulations to be effective.
 
-</body></html><!--EndFragment-->
+<p>A modern research frontier, <b>Neural Simulators</b> use machine learning—specifically Graph Neural Networks (GNNs)—to learn the dynamics of soft bodies directly from real-world data or high-fidelity simulations.</p>
+
+<h4><b>1. Technical Implementation Details</b></h4>
+<ul>
+    <li><b>Graph Representation:</b> The soft body is treated as a graph where vertices are nodes and physical connections are edges.</li>
+    <li><b>Learned Dynamics:</b> A neural network predicts the next state $(P_{t+1}, V_{t+1})$ based on current state $(P_t, V_t)$ and robot action $(A_t)$.</li>
+    <li><b>Sim-to-Real Transfer:</b> These models are often used to correct "coarse" simulations by learning a residual force that accounts for real-world friction and nonlinearities.</li>
+</ul>
+
+<h4><b>2. Advantages and Disadvantages</b></h4>
+
+<table>
+    <thead>
+        <tr>
+            <th>Advantages</th>
+            <th>Disadvantages</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><b>Adaptive Realism:</b> Can learn complex, "un-programmable" behaviors like material hysteresis or fabric friction.</td>
+            <td><b>Black Box Nature:</b> It is difficult to mathematically prove the stability or safety of a neural simulator.</td>
+        </tr>
+        <tr>
+            <td><b>GPU Optimization:</b> Once trained, the inference is extremely fast and can be run entirely in a Unity C# wrapper via Sentis/ONNX.</td>
+            <td><b>Data Hunger:</b> Requires massive datasets of either real-world observations or high-end simulations to be effective.</td>
+        </tr>
+    </tbody>
+</table>
+
 </body>
 </html>
