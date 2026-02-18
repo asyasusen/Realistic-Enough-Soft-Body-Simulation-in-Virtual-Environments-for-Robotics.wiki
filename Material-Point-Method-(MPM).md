@@ -1,11 +1,45 @@
+<!DOCTYPE html>
 <html>
-<body>
-<!--StartFragment--><html><head></head><body><p data-path-to-node="3" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">The <b data-path-to-node="3" data-index-in-node="4" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Material Point Method (MPM)</b> is a hybrid Lagrangian-Eulerian approach. It uses a collection of particles (Lagrangian) to track the material's state and a background grid (Eulerian) to solve the equations of motion. This is the gold standard for simulations involving topological changes like cutting, tearing, or melting.</p><h4 data-path-to-node="4" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="4" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">1. Technical Implementation Details</b></h4><ul data-path-to-node="5" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="5,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="5,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">The Particle-Grid Cycle:</b> 1.  <b data-path-to-node="5,0,0" data-index-in-node="29" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Transfer:</b> Particle mass and momentum are mapped to a 3D grid.</p><p data-path-to-node="5,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">2.  <b data-path-to-node="5,0,0" data-index-in-node="95" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Solve:</b> Forces and accelerations are calculated on the grid nodes (avoiding complex self-collision math).</p><p data-path-to-node="5,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">3.  <b data-path-to-node="5,0,0" data-index-in-node="204" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Update:</b> The new velocities are mapped back to the particles to update their positions.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="5,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="5,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Multi-Phase Coupling:</b> MPM naturally allows for the interaction between solids (the robot), soft bodies (tissues), and fluids (blood or lubricants) within the same mathematical framework.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="5,2,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="5,2,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Constitutive Diversity:</b> It can handle plastic deformation (permanent molding) and fracturing without the need for manual re-meshing.</p></li></ul><h4 data-path-to-node="6" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="6" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">2. Advantages and Disadvantages</b></h4>
-Advantages | Disadvantages
--- | --
-Seamless Fracturing: Ideal for surgical or destructive robotics where the soft body must be cut or pierced. | High Memory Bandwidth: Constantly moving data between particles and the grid is taxing for the GPU/CPU.
-Volume & Mass Conservation: Inherently preserves the physical properties of the material better than pure mesh-based methods. | Grid Resolution Dependency: Accuracy is limited by the density of the background grid (Eulerian cells).
+<head>
 
-</body></html><!--EndFragment-->
+<body>
+
+<p>The <b>Material Point Method (MPM)</b> is a hybrid Lagrangian-Eulerian approach. It uses a collection of particles (Lagrangian) to track the material's state and a background grid (Eulerian) to solve the equations of motion. This is the gold standard for simulations involving topological changes like cutting, tearing, or melting.</p>
+
+<h4><b>1. Technical Implementation Details</b></h4>
+<ul>
+    <li>
+        <b>The Particle-Grid Cycle:</b>
+        <ul class="step-list">
+            <li><b>1. Transfer:</b> Particle mass and momentum are mapped to a 3D grid.</li>
+            <li><b>2. Solve:</b> Forces and accelerations are calculated on the grid nodes, avoiding complex self-collision math.</li>
+            <li><b>3. Update:</b> The new velocities are mapped back to the particles to update their positions.</li>
+        </ul>
+    </li>
+    <li><b>Multi-Phase Coupling:</b> MPM naturally allows for the interaction between solids (the robot), soft bodies (tissues), and fluids (blood or lubricants) within the same mathematical framework.</li>
+    <li><b>Constitutive Diversity:</b> It can handle plastic deformation (permanent molding) and fracturing without the need for manual re-meshing.</li>
+</ul>
+
+<h4><b>2. Advantages and Disadvantages</b></h4>
+
+<table>
+    <thead>
+        <tr>
+            <th>Advantages</th>
+            <th>Disadvantages</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><b>Seamless Fracturing:</b> Ideal for surgical or destructive robotics where the soft body must be cut or pierced.</td>
+            <td><b>High Memory Bandwidth:</b> Constantly moving data between particles and the grid is taxing for the GPU/CPU.</td>
+        </tr>
+        <tr>
+            <td><b>Volume & Mass Conservation:</b> Inherently preserves the physical properties of the material better than pure mesh-based methods.</td>
+            <td><b>Grid Resolution Dependency:</b> Accuracy is limited by the density of the background grid (Eulerian cells).</td>
+        </tr>
+    </tbody>
+</table>
+
 </body>
 </html>
