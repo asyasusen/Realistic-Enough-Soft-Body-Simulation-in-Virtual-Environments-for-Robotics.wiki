@@ -1,5 +1,3 @@
-# Technical Report: Cable and Soft Body Simulation Methodologies
-
 Simulating 1D soft bodies (cables, ropes, strings) in real-time requires balancing computational complexity with physical fidelity. The approaches range from lightweight mathematical approximations to rigorous volumetric solvers.
 
 ## 1. Procedural Splines & Single-Point Spring-Dampers
